@@ -308,18 +308,15 @@ hl.bind("SUPER + SHIFT + Q", hl.dsp.exec_cmd(browser))
 hl.bind("CTRL + SHIFT + Q", hl.dsp.exec_cmd(dict))
 hl.bind("SUPER + SHIFT + C", hl.dsp.exec_cmd('hyprpicker --autocopy --notify --render-inactive --lowercase-hex --scale=2 --radius=150'))
 --== Screenshot
-local screenshot_dir = "~/Pictures/screenshots"
-hl.bind("Print", hl.dsp.exec_cmd('grim - | wl-copy'))
+local screenshot_dir = os.getenv("HOME") .. "/Pictures/screenshots"
+hl.bind("Print", hl.dsp.exec_cmd('mark-shot'))
 hl.bind("SUPER + Print", hl.dsp.exec_cmd(
-    'mkdir -p ' .. screenshot_dir ..
-    ' && file=' .. screenshot_dir ..
-    '/Screenshot_$(date +%Y-%m-%d_%H-%M-%S).png' ..
-    ' && grim "$file"' ..
+    'mkdir -p "' .. screenshot_dir .. '"' ..
+    ' && mark-shot --capture-to "' .. screenshot_dir ..
+    '/Screenshot_$(date +%Y-%m-%d_%H-%M-%S).png"' ..
     ' && notify-send -i imv "Screenshot saved"'
 ))
-hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd('grim -g "$(slurp -d)" - | wl-copy'))
-hl.bind("CTRL + ALT + A", hl.dsp.exec_cmd('mark-shot'))
-hl.bind("ALT + F1", hl.dsp.exec_cmd('grim -g "$(slurp)" - | swappy -f -'))
+hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd('mark-shot'))
 
 --= Core binds
 local ipc = "noctalia msg "
