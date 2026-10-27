@@ -349,12 +349,8 @@ hl.bind("SUPER + CTRL + F", hl.dsp.window.fullscreen_state({ internal = 0, clien
 hl.bind("SUPER + SHIFT + F", hl.dsp.window.fullscreen_state({ internal = 2, client = 0 }))
 
 -- Move focus
-hl.bind("ALT + Tab", hl.dsp.exec_cmd("snappy-switcher next --mod alt"),
-  { description = "Snappy Switcher" })
-hl.bind("SUPER + TAB", hl.dsp.exec_cmd("snappy-switcher next --workspace --mod super"),
-  { description = "Snappy Switcher (Workspace)" })
--- hl.bind("ALT + TAB", hl.dsp.window.cycle_next())
-hl.bind("ALT + SHIFT + TAB", hl.dsp.window.cycle_next({ next = false }))
+hl.bind("ALT + TAB", hl.dsp.exec_cmd(ipc .. "window-switcher hold"))
+hl.bind("SUPER + TAB", hl.dsp.exec_cmd(ipc .. "window-switcher current"))
 hl.bind("SUPER + left", hl.dsp.focus({ direction = "left" }))
 hl.bind("SUPER + right", hl.dsp.focus({ direction = "right" }))
 hl.bind("SUPER + up", hl.dsp.focus({ direction = "up" }))
