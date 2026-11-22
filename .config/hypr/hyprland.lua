@@ -403,6 +403,8 @@ for i = 1, 9 do
   hl.bind("SUPER + SHIFT + ALT + " .. i, hl.dsp.window.move({ workspace = i, follow = false }))
 end
 
+hl.bind("SUPER + A", hl.dsp.focus({ workspace = 9 }))
+
 -- "desktop" workspace
 hl.bind("SUPER + D", hl.dsp.exec_cmd("~/.config/hypr/script/toggle_desktop.sh"))
 hl.bind("SUPER + SHIFT + D", hl.dsp.window.move({ workspace = 10 }))
