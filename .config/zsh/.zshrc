@@ -237,7 +237,7 @@ ocpick() {
 alias upmirror='sudo reflector --country China --protocol https --latest 20 --sort rate --save /etc/pacman.d/mirrorlist'
 alias pkgadd="pacman -Slq | fzf --multi --preview 'pacman -Si {1}' | xargs -ro sudo pacman -S"
 alias pkgrm="pacman -Qq | fzf --multi --preview 'pacman -Qi {1}' | xargs -ro sudo pacman -Rns"
-alias pkgclr='sudo pacman -Rns $(pacman -Qdtq)'
+alias pkgclr='pacman -Qdtq | xargs -ro sudo pacman -Rns'
 
 #= Officially recommended
 alias lzd='lazydocker'
