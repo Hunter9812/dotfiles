@@ -250,13 +250,13 @@ function y() {
 	command rm -f -- "$tmp"
 }
 
-eval "$(starship init zsh)"
-eval "$(zoxide init zsh)"
+_has starship && eval "$(starship init zsh)"
+_has zoxide && eval "$(zoxide init zsh)"
 # fzf's [key bindings](https://github.com/junegunn/fzf#key-bindings-for-command-line)
 # CTRL-R  : search command history (fzf reverse history search)
 # CTRL-T  : search files and directories (insert selected path into command line)
 # ALT-C   : search directories and cd into selected directory
-source <(fzf --zsh)
+_has fzf && source <(fzf --zsh)
 
 #== Check and load something
 export NVM_DIR="$HOME/.nvm"
