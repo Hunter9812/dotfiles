@@ -25,7 +25,7 @@
 
 [core]
     pager = delta
-    editor = nvim
+    editor = vi
     autocrlf = input
     # Treat whitespace issues as errors
     whitespace = trailing-space,space-before-tab
@@ -78,7 +78,6 @@
 
 [fetch]
     prune = true
-    pruneTag = true
 
 [rebase]
     autoStash = true
@@ -91,17 +90,8 @@
 [commit]
     verbose = true
 
-[url "ssh://git@github.com/"]
-    insteadOf = https://github.com/
-
 [help]
     autocorrect = prompt
 
 [log]
     date = auto:human
-
-[https]
-    proxy = http://127.0.0.1:11451
-
-[http]
-    proxy = http://127.0.0.1:11451
