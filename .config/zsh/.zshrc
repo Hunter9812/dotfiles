@@ -179,6 +179,13 @@ vidiff() {
     nvim -d "$f1" "$f2" -c "wincmd l"
   fi
 }
+vf() {
+  local dir="${1:-.}"
+  local file
+
+  file=$(fd --type f --hidden --exclude .git . "$dir" | fzf) || return
+  [[ -n "$file" ]] && vi -- "$file"
+}
 
 #= Distro
 alias upmirror='sudo reflector --country China --protocol https --latest 20 --sort rate --save /etc/pacman.d/mirrorlist'
