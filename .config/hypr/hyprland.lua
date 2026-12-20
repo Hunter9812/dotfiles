@@ -549,7 +549,7 @@ hl.window_rule({
   rounding = 0, decorate = false, no_shadow = true, opaque = true,
 })
 hl.window_rule({
-  match = { class = "eudic" },
+  match = { title = "欧路词典" },
   float = true,
   size = { "monitor_w * 0.6", "monitor_h * 0.55" },
   move = { "monitor_w * 0.37", "monitor_h * 0.45" },
