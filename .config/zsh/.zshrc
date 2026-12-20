@@ -187,6 +187,51 @@ vf() {
   file=$(fd --type f --hidden --exclude .git . "$dir" | fzf) || return
   [[ -n "$file" ]] && vi -- "$file"
 }
+# Interactive OpenCode session picker
+ocpick() {
+  local target_dir="${1:-$PWD}"
+  local selected session_id
+
+  if [[ ! -d "$target_dir" ]]; then
+    echo "Directory does not exist: $target_dir" >&2
+    return 1
+  fi
+
+  target_dir="$(cd "$target_dir" && pwd -P)"
+
+  (
+    cd "$target_dir" || exit 1
+
+    selected=$(
+      opencode session list --max-count 500 --format json |
+        jq -r '
+          sort_by(.updated // .created // 0) |
+          reverse |
+          .[] |
+          (.updated // .created) as $t |
+          [
+            .id,
+            (if $t then ($t / 1000 | strflocaltime("%Y-%m-%d %H:%M:%S")) else "-" end),
+            (.title // "Untitled")
+          ] |
+          @tsv
+        ' |
+        fzf \
+          --delimiter='\t' \
+          --with-nth='2..' \
+          --prompt='OpenCode Sessions> ' \
+          --header="Directory: $target_dir" \
+          --layout=reverse \
+          --height=80%
+    ) || exit
+
+    session_id="${selected%%$'\t'*}"
+
+    [[ -n "$session_id" ]] || exit
+
+    opencode --session "$session_id"
+  )
+}
 
 #= Distro
 alias upmirror='sudo reflector --country China --protocol https --latest 20 --sort rate --save /etc/pacman.d/mirrorlist'
