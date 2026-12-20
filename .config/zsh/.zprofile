@@ -8,7 +8,7 @@ export profile="$ZDOTDIR/.zshrc" # just like pwsh
 export GOPATH="$HOME/.local/share/go"
 export PNPM_HOME="$HOME/.local/share/pnpm"
 export HF_HOME="$HOME/.local/share/huggingface"
-local TEXLIVE_ROOT="$HOME/opt/texlive/2026"
+TEXLIVE_ROOT="$HOME/opt/texlive/2026"
 
 typeset -U path PATH
 path=(
