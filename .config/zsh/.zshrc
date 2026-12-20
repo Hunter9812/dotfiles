@@ -216,6 +216,9 @@ source <(fzf --zsh)
 export NVM_DIR="$HOME/.nvm"
 ZSH_PLUGIN_DIR='/usr/share/zsh/plugins'
 
+# zsh-vi-mode: yank/copy directly to system clipboard
+ZVM_SYSTEM_CLIPBOARD_ENABLED=true
+
 plugins=(
   "$NVM_DIR/nvm.sh"
   "$NVM_DIR/bash_completion"
